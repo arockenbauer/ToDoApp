@@ -21,6 +21,20 @@ TODO_USER_PASSWORD=change-me-local-password
 
 Pour personnaliser le compte, copie `.env.example` vers `.env` et change les valeurs.
 
+Sur un VPS servi en HTTP par IP, garde :
+
+```txt
+SESSION_SECURE=auto
+TRUST_PROXY=false
+```
+
+Si tu passes derrière un reverse proxy HTTPS, utilise plutôt :
+
+```txt
+SESSION_SECURE=auto
+TRUST_PROXY=true
+```
+
 ## Commandes
 
 ```bash

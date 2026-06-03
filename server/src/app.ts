@@ -26,6 +26,10 @@ export function createApp(deps: AppDeps = {}) {
   const backoff = deps.backoff ?? new LoginBackoff();
   const app = express();
 
+  if (config.trustProxy) {
+    app.set('trust proxy', 1);
+  }
+
   app.use(express.json());
   app.use(cookieParser());
   app.use(session({
@@ -36,7 +40,7 @@ export function createApp(deps: AppDeps = {}) {
     cookie: {
       httpOnly: true,
       sameSite: 'lax',
-      secure: config.nodeEnv === 'production',
+      secure: config.sessionSecure,
       maxAge: 1000 * 60 * 60 * 8
     }
   }));

@@ -53,6 +53,33 @@ describe('auth', () => {
     });
     store.close();
   });
+
+  it('keeps the session cookie usable over plain HTTP when secure mode is auto', async () => {
+    const { app, store } = createApp({
+      config: {
+        dbPath: ':memory:',
+        email: 'admin@todo.local',
+        password: 'secret-password',
+        sessionSecret: 'test-secret',
+        nodeEnv: 'production',
+        sessionSecure: 'auto'
+      },
+      store: new TodoStore(':memory:'),
+      backoff: new LoginBackoff()
+    });
+
+    await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'admin@todo.local', password: 'secret-password' })
+      .expect(200)
+      .expect((response) => {
+        const cookie = response.headers['set-cookie']?.join('; ') ?? '';
+        expect(cookie).toContain('todo.sid=');
+        expect(cookie).not.toContain('Secure');
+      });
+
+    store.close();
+  });
 });
 
 describe('todos', () => {

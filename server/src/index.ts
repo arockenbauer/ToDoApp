@@ -14,6 +14,9 @@ if (config.nodeEnv === 'production' || process.env.SERVE_CLIENT === 'true') {
   });
 }
 
-app.listen(config.port, () => {
-  console.log(`Todo app API listening on http://localhost:${config.port}`);
+const host = config.nodeEnv === 'production' ? '0.0.0.0' : 'localhost';
+
+app.listen(config.port, host, () => {
+  const displayedHost = host === '0.0.0.0' ? '0.0.0.0' : 'localhost';
+  console.log(`Todo app API listening on http://${displayedHost}:${config.port}`);
 });
